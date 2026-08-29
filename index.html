@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DevVault · قاعة مشاهير المطورين ومكتبة الأدوات البرمجية</title>
+<meta name="description" content="منصة عربية توثّق مسيرة أبرز المطورين، مشاريعهم مفتوحة المصدر، وأدواتهم اليومية.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;900&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- خلفية شبكة الالتزامات (Commit Graph) -->
+<div class="commit-grid" aria-hidden="true" id="commitGrid"></div>
+
+<!-- شريط التنقل -->
+<header class="nav" id="siteNav">
+  <div class="nav-inner">
+    <a href="#top" class="brand">
+      <span class="brand-mark">&lt;/&gt;</span>
+      <span class="brand-text">Dev<span class="accent">Vault</span></span>
+    </a>
+    <nav class="nav-links">
+      <a href="#pioneers" data-section="pioneers">المطورون</a>
+      <a href="#hall-of-fame" data-section="hall-of-fame">المشاريع</a>
+      <a href="#toolkits" data-section="toolkits">الأدوات</a>
+      <a href="#contribute" data-section="contribute">ساهم معنا</a>
+    </nav>
+    <button class="nav-toggle" id="navToggle" aria-label="فتح القائمة">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-inner">
+      <p class="hero-eyebrow"><span class="dot"></span> سجلّ حيّ لتاريخ الكود المفتوح</p>
+      <h1 class="hero-title">
+        ألهم مستقبلك البرمجي<br>
+        من <span class="accent-gradient">إنجازات العمالقة</span>
+      </h1>
+      <p class="hero-sub">
+        قاعة توثّق مسيرة أبرز المطورين والمهندسين الذين شكّلوا الإنترنت كما نعرفه، مع مشاريعهم مفتوحة المصدر، مستودعاتهم، وأدواتهم اليومية.
+      </p>
+
+      <div class="terminal-search">
+        <span class="terminal-prompt">$</span>
+        <input type="text" id="searchInput" class="terminal-input" placeholder="ابحث عن مطوّر، مشروع، أو تقنية" autocomplete="off">
+        <span class="cursor-blink" id="cursorBlink">_</span>
+      </div>
+      <div class="search-results" id="searchResults" hidden></div>
+
+      <div class="hero-stats">
+        <div class="stat-line">
+          <span class="stat-prompt">developers</span>
+          <span class="stat-value" id="statDevelopers">0</span>
+          <span class="stat-label">مطوّر موثّق</span>
+        </div>
+        <div class="stat-line">
+          <span class="stat-prompt">repos</span>
+          <span class="stat-value" id="statProjects">0</span>
+          <span class="stat-label">مشروع مدرج</span>
+        </div>
+        <div class="stat-line">
+          <span class="stat-prompt">stars</span>
+          <span class="stat-value" id="statStars">0</span>
+          <span class="stat-label">نجمة مجمّعة</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PIONEERS -->
+  <section class="section" id="pioneers">
+    <div class="section-head">
+      <p class="section-eyebrow">// عمالقة البرمجيات</p>
+      <h2 class="section-title">صنّاع الأدوات التي نستخدمها يومياً</h2>
+      <p class="section-desc">نخبة من المطورين الذين غيّروا مسار التقنية — من نواة لينكس إلى أطر الويب الحديثة.</p>
+    </div>
+
+    <div class="filter-row" id="devFilterRow"></div>
+
+    <div class="dev-grid" id="devGrid"></div>
+  </section>
+
+  <!-- HALL OF FAME -->
+  <section class="section section-alt" id="hall-of-fame">
+    <div class="section-head">
+      <p class="section-eyebrow">// كود مفتوح المصدر</p>
+      <h2 class="section-title">قاعة شرف المشاريع مفتوحة المصدر</h2>
+      <p class="section-desc">المشاريع التي بُنيت عليها البنية التحتية الرقمية الحديثة، مصنّفة حسب المجال.</p>
+    </div>
+
+    <div class="tabs" id="projectTabs" role="tablist"></div>
+
+    <div class="project-grid" id="projectGrid"></div>
+  </section>
+
+  <!-- TOOLKITS -->
+  <section class="section" id="toolkits">
+    <div class="section-head">
+      <p class="section-eyebrow">// بيئة العمل</p>
+      <h2 class="section-title">أدوات وبيئات المطورين الكبار</h2>
+      <p class="section-desc">نظرة على المحررات، أنظمة التشغيل، والأدوات التي يعتمدها المحترفون في عملهم اليومي.</p>
+    </div>
+
+    <div class="toolkit-config">
+      <div class="config-titlebar">
+        <span class="config-dot red"></span><span class="config-dot yellow"></span><span class="config-dot green"></span>
+        <span class="config-filename">~/.devvault/toolkits.conf</span>
+      </div>
+      <div class="config-body" id="toolkitBody"></div>
+    </div>
+
+    <div class="download-row" id="downloadRow"></div>
+  </section>
+
+  <!-- CONTRIBUTE -->
+  <section class="section section-alt" id="contribute">
+    <div class="section-head">
+      <p class="section-eyebrow">// ساهم في القاعدة</p>
+      <h2 class="section-title">تعرف على مطوّر أو مشروع يستحق التوثيق؟</h2>
+      <p class="section-desc">اقترح إضافته وسيقوم فريقنا بمراجعته وإدراجه ضمن القاعدة.</p>
+    </div>
+
+    <form class="contribute-form" id="contributeForm">
+      <div class="form-row">
+        <label for="projName">اسم المشروع أو المطوّر</label>
+        <input type="text" id="projName" name="projName" required placeholder="مثال: Fastify">
+      </div>
+      <div class="form-row">
+        <label for="ghLink">رابط GitHub</label>
+        <input type="url" id="ghLink" name="ghLink" required placeholder="https://github.com/username/repository">
+      </div>
+      <div class="form-row">
+        <label for="reason">سبب الاختيار</label>
+        <textarea id="reason" name="reason" rows="4" required placeholder="لماذا يستحق هذا المطوّر أو المشروع مكاناً في القاعة؟"></textarea>
+      </div>
+      <button type="submit" class="btn-commit">
+        <span class="commit-icon">◆</span> إرسال الاقتراح
+      </button>
+      <p class="form-status" id="formStatus" hidden></p>
+    </form>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="brand">
+      <span class="brand-mark">&lt;/&gt;</span>
+      <span class="brand-text">Dev<span class="accent">Vault</span></span>
+    </div>
+    <p class="footer-note">بيانات النجوم والمتابعين تقريبية وتُحدَّث دورياً عبر GitHub API. مشروع مجتمعي توثيقي غير رسمي.</p>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
